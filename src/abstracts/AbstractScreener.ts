@@ -1,6 +1,8 @@
 import { LooseObject } from '../types';
 
 export default abstract class AbstractScreener {
-  public readonly stockData: LooseObject = {};
+  protected stockData: LooseObject = {};
+
+  constructor(protected readonly stockTicker: string) { }
   public abstract getStockDataFromSource(): Promise<LooseObject>;
 }
