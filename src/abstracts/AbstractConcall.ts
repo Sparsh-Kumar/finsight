@@ -3,5 +3,5 @@ import AbstractScreener from './AbstractScreener';
 
 export default abstract class AbstractConcall {
   constructor(protected readonly screener: AbstractScreener) { }
-  public abstract getConcall(): Promise<LooseObject>;
+  public abstract getConcall(): LooseObject[] | Promise<LooseObject[]>;
 }

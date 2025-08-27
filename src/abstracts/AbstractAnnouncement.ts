@@ -3,5 +3,5 @@ import AbstractScreener from './AbstractScreener';
 
 export default abstract class AbstractAnnouncement {
   constructor(protected readonly screener: AbstractScreener) { }
-  public abstract getAnnouncements(): Promise<LooseObject>;
+  public abstract getAnnouncements(): LooseObject[] | Promise<LooseObject[]>;
 }
