@@ -2,8 +2,8 @@ import ScreenerIn from './screener/ScreenerIn';
 // import Announcement from './screener/Announcement';
 // import AnnualReport from './screener/AnnualReport';
 // import Concall from './screener/Concall';
-
 // import BalanceSheet from './screener/BalanceSheet';
+// import Cashflow from './screener/Cashflow';
 // import { LooseObject } from './types';
 
 const main = async () => {
@@ -29,6 +29,14 @@ const main = async () => {
   const balanceSheet = new BalanceSheet(screener);
   const balanceSheetInformation: LooseObject = balanceSheet.getBalanceSheet();
   for (const information of balanceSheetInformation.information) {
+    console.log(information);
+  }
+  */
+
+  /*
+  const cashflow = new Cashflow(screener);
+  const cashflowInformation: LooseObject = cashflow.getCashflow();
+  for (const information of cashflowInformation.information) {
     console.log(information);
   }
   */

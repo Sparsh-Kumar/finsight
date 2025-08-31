@@ -3,5 +3,5 @@ import AbstractScreener from './AbstractScreener';
 
 export default abstract class AbstractCashflow {
   constructor(protected readonly screener: AbstractScreener) { }
-  public abstract getCashflow(): Promise<LooseObject>;
+  public abstract getCashflow(): LooseObject | Promise<LooseObject>;
 }

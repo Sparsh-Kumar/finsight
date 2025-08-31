@@ -1,15 +1,24 @@
 import AbstractCashflow from '../abstracts/AbstractCashFlow';
 import { LooseObject } from '../types';
+import CommonTable from './CommonTable';
 
 export default class Cashflow extends AbstractCashflow {
   private cashflow: LooseObject = {};
 
-  public async getCashflow(): Promise<LooseObject> {
-    this.cashflow = await new Promise((resolve) => {
-      setTimeout(() => {
-        resolve({});
-      }, 1000);
-    });
+  private readonly fieldsToConsider: string[] = [
+    'cash from operating activity',
+    'cash from investing activity',
+    'cash from financing activity',
+    'net cash flow',
+  ];
+
+  public getCashflow(): LooseObject {
+    const stockData = this.screener.getStockData();
+    const updatedInformation = CommonTable.extractCommonTableInformation(
+      stockData,
+      this.fieldsToConsider,
+    );
+    this.cashflow.information = updatedInformation;
     return this.cashflow;
   }
 }
