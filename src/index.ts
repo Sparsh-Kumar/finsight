@@ -4,6 +4,9 @@ import ScreenerIn from './screener/ScreenerIn';
 // import Concall from './screener/Concall';
 // import BalanceSheet from './screener/BalanceSheet';
 // import Cashflow from './screener/Cashflow';
+// import Ratio from './screener/Ratio';
+// import ShareholderPattern from './screener/ShareholderPattern';
+// import { LooseObject } from './types';
 // import { LooseObject } from './types';
 
 const main = async () => {
@@ -40,6 +43,23 @@ const main = async () => {
     console.log(information);
   }
   */
+
+  /*
+  const ratio = new Ratio(screener);
+  const ratioInformation: LooseObject = ratio.getRatio();
+  for (const information of ratioInformation.information) {
+    console.log(information);
+  }
+  */
+
+  /*
+  const shareholderPattern = new ShareholderPattern(screener);
+  const shareholderInformation: LooseObject = shareholderPattern.getShareholderPattern();
+  for (const information of shareholderInformation.information) {
+    console.log(information);
+  }
+  */
+
 };
 
 main().then(() => {

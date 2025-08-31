@@ -1,15 +1,20 @@
 import AbstractRatio from '../abstracts/AbstractRatio';
 import { LooseObject } from '../types';
+import CommonTable from './CommonTable';
 
 export default class Ratio extends AbstractRatio {
   private ratio: LooseObject = {};
+  private readonly fieldsToConsider: string[] = [
+    'roe %'
+  ];
 
-  public async getRatio(): Promise<LooseObject> {
-    this.ratio = await new Promise((resolve) => {
-      setTimeout(() => {
-        resolve({});
-      }, 1000);
-    });
+  public getRatio(): LooseObject {
+    const stockData = this.screener.getStockData();
+    const updatedInformation = CommonTable.extractCommonTableInformation(
+      stockData,
+      this.fieldsToConsider,
+    );
+    this.ratio.information = updatedInformation;
     return this.ratio;
   }
 }
