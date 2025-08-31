@@ -59,7 +59,6 @@ const main = async () => {
     console.log(information);
   }
   */
-
 };
 
 main().then(() => {

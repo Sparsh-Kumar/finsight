@@ -4,8 +4,9 @@ import CommonTable from './CommonTable';
 
 export default class Ratio extends AbstractRatio {
   private ratio: LooseObject = {};
+
   private readonly fieldsToConsider: string[] = [
-    'roe %'
+    'roe %',
   ];
 
   public getRatio(): LooseObject {
