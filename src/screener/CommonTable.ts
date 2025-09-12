@@ -52,12 +52,12 @@ export default class CommonTable {
       hash[name] = values;
     }
     const keys = Object.keys(hash);
-    for (let i = 0; keys?.length; i += 1) {
+    for (let i = 0; i < keys?.length; i += 1) {
       const key = keys[i];
       filteredUpdatedInformation.push({
         name: key,
-        values: (hash[key] as LooseObject[]),
-      });
+        values: (hash[key] as LooseObject[])
+      })
     }
     return filteredUpdatedInformation;
   }
