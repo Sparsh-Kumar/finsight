@@ -56,8 +56,8 @@ export default class CommonTable {
       const key = keys[i];
       filteredUpdatedInformation.push({
         name: key,
-        values: (hash[key] as LooseObject[])
-      })
+        values: (hash[key] as LooseObject[]),
+      });
     }
     return filteredUpdatedInformation;
   }
