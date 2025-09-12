@@ -1,15 +1,22 @@
 import AbstractPeerComparison from '../abstracts/AbstractPeerComparison';
 import { LooseObject } from '../types';
+import CommonTable from './CommonTable';
 
 export default class PeerComparison extends AbstractPeerComparison {
   private peerComparison: LooseObject = {};
 
-  public async getPeerComparison(): Promise<LooseObject> {
-    this.peerComparison = await new Promise((resolve) => {
-      setTimeout(() => {
-        resolve({});
-      }, 1000);
-    });
+  private readonly fieldsToConsider: string[] = [
+  ];
+
+  // This is not working.
+  public getPeerComparison(): LooseObject {
+    const stockData = this.screener.getStockData();
+    const updatedInformation = CommonTable.extractCommonTableInformation(
+      stockData,
+      this.fieldsToConsider,
+      'peers',
+    );
+    this.peerComparison.information = updatedInformation;
     return this.peerComparison;
   }
 }

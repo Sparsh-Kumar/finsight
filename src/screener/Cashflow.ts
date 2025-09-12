@@ -17,6 +17,7 @@ export default class Cashflow extends AbstractCashflow {
     const updatedInformation = CommonTable.extractCommonTableInformation(
       stockData,
       this.fieldsToConsider,
+      'cash-flow',
     );
     this.cashflow.information = updatedInformation;
     return this.cashflow;

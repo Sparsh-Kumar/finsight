@@ -24,6 +24,7 @@ export default class BalanceSheet extends AbstractBalanceSheet {
     const updatedInformation = CommonTable.extractCommonTableInformation(
       stockData,
       this.fieldsToConsider,
+      'balance-sheet',
     );
     this.balanceSheet.information = updatedInformation;
     return this.balanceSheet;

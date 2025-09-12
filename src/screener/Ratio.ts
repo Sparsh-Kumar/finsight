@@ -14,6 +14,7 @@ export default class Ratio extends AbstractRatio {
     const updatedInformation = CommonTable.extractCommonTableInformation(
       stockData,
       this.fieldsToConsider,
+      'ratios',
     );
     this.ratio.information = updatedInformation;
     return this.ratio;

@@ -1,17 +1,36 @@
 import ScreenerIn from './screener/ScreenerIn';
 // import Announcement from './screener/Announcement';
 // import AnnualReport from './screener/AnnualReport';
-// import Concall from './screener/Concall';
 // import BalanceSheet from './screener/BalanceSheet';
 // import Cashflow from './screener/Cashflow';
+// import Concall from './screener/Concall';
 // import Ratio from './screener/Ratio';
 // import ShareholderPattern from './screener/ShareholderPattern';
-// import { LooseObject } from './types';
+
+// import PeerComparison from './screener/PeerComparison';
+
+// import QuarterlyResult from './screener/QuarterlyResult';
+// import ProfitAndLoss from './screener/ProfitAndLoss';
 // import { LooseObject } from './types';
 
 const main = async () => {
-  const screener = new ScreenerIn('AXISBANK');
+  const screener = new ScreenerIn('INFY');
   await screener.syncStockDataFromSource();
+
+  /*
+  const quarterlyResult = new QuarterlyResult(screener);
+  console.log(quarterlyResult.getQuarterlyResult());
+  */
+
+  /*
+  const profitAndLoss = new ProfitAndLoss(screener);
+  console.log(profitAndLoss.getProfitAndLoss());
+  */
+
+  /*
+  const peerComparison = new PeerComparison(screener);
+  console.log(peerComparison.getPeerComparison());
+  */
 
   /*
   const announcement = new Announcement(screener);

@@ -2,6 +2,15 @@ import { LooseObject } from '../types';
 import { toNumber, cellsOfRow } from '../helper';
 
 export default class CommonTable {
+  private static readonly ids: LooseObject = {
+    'balance-sheet': 'balance-sheet',
+    'cash-flow': 'cash-flow',
+    ratios: 'ratios',
+    'profit-and-loss': 'profit-loss',
+    peers: 'peers',
+    quarters: 'quarters',
+  };
+
   private static getFilteredInformation(
     information: LooseObject[] = [],
     fieldsToConsider: string[] = [],
@@ -33,14 +42,35 @@ export default class CommonTable {
     return modifiedValues;
   }
 
+  public static extractCorrectProfitAndLossInformation(
+    updatedInformation: { name?: string, values: LooseObject[] }[],
+  ): { values: LooseObject[] }[] {
+    const filteredUpdatedInformation: { name?: string, values: LooseObject[] }[] = [];
+    const hash = {};
+    for (let i = 0; i < updatedInformation?.length; i += 1) {
+      const { name = '', values = [] } = updatedInformation[i];
+      hash[name] = values;
+    }
+    const keys = Object.keys(hash);
+    for (let i = 0; keys?.length; i += 1) {
+      const key = keys[i];
+      filteredUpdatedInformation.push({
+        name: key,
+        values: (hash[key] as LooseObject[]),
+      });
+    }
+    return filteredUpdatedInformation;
+  }
+
   public static extractCommonTableInformation(
     stockData: LooseObject = {},
     fieldsToConsider: string[] = [],
+    id = 'balance-sheet',
   ): LooseObject {
     const qsel = stockData.querySelector as ((sel: string) => unknown) | undefined;
     const table = (qsel?.call(
       stockData,
-      '#balance-sheet [data-result-table] > table.data-table',
+      `#${(this.ids[id] as string)} [data-result-table] > table.data-table`,
     ) ?? null) as LooseObject;
     const qselAll = stockData.querySelectorAll as ((sel: string) => unknown[]) | undefined;
     const tableRows = (qselAll?.call(stockData, 'tr') ?? []) as LooseObject[];
@@ -66,11 +96,19 @@ export default class CommonTable {
     });
 
     const filteredInformation = this.getFilteredInformation(information, fieldsToConsider);
-    const updatedInformation = filteredInformation.map((info: LooseObject) => {
+    let updatedInformation: {
+      name?: string,
+      values: LooseObject[]
+    }[] = filteredInformation.map((info: LooseObject) => {
       const { values = [] } = info as { values?: (string | number | null)[] };
       const modifiedInformation = this.mapYearsToValues(years, values);
       return { ...info, values: modifiedInformation };
     });
+
+    // In case id is profit-loss
+    if (id === 'profit-and-loss') {
+      updatedInformation = this.extractCorrectProfitAndLossInformation(updatedInformation);
+    }
 
     return updatedInformation;
   }
