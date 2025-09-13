@@ -4,7 +4,7 @@ export default class EconomicTimes extends AbstractScreener {
   public async syncStockDataFromSource(): Promise<void> {
     this.stockData = await new Promise((resolve) => {
       setTimeout(() => {
-        resolve({});
+        resolve(null);
       }, 1000);
     });
   }

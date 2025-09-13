@@ -8,8 +8,9 @@ export default class Concall extends AbstractConcall {
   public getConcall(): LooseObject[] {
     const stockData = this.screener.getStockData();
 
-    const qsa = stockData.querySelectorAll as ((sel: string) => unknown[]) | undefined;
-    const listItems = (qsa?.call(stockData, '.documents.concalls ul.list-links > li') ?? []) as LooseObject[];
+    const listItems = Array.from(
+      stockData.querySelectorAll('.documents.concalls ul.list-links > li'),
+    ) as LooseObject[];
 
     listItems.forEach((listItem: LooseObject) => {
       const period = cleanData(

@@ -7,9 +7,7 @@ export default class Announcement extends AbstractAnnouncement {
 
   public getAnnouncements(): LooseObject[] {
     const stockData = this.screener.getStockData();
-
-    const qsa = stockData.querySelectorAll as ((sel: string) => unknown[]) | undefined;
-    const links: LooseObject[] = (qsa?.call(stockData, '#company-announcements-tab ul.list-links li a') ?? []) as LooseObject[];
+    const links = Array.from(stockData.querySelectorAll('#company-announcements-tab ul.list-links li a')) as LooseObject[];
 
     links.forEach((a: LooseObject) => {
       const url = (a.getAttribute as (name: string) => string | null)?.('href') ?? '';
