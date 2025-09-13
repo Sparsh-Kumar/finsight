@@ -6,6 +6,12 @@ export default class Ratio extends AbstractRatio {
   private ratio: LooseObject = {};
 
   private readonly fieldsToConsider: string[] = [
+    'debtor days',
+    'inventory days',
+    'days payable',
+    'cash conversion cycle',
+    'working capital days',
+    'roce %',
     'roe %',
   ];
 
