@@ -3,5 +3,5 @@ import AbstractScreener from './AbstractScreener';
 
 export default abstract class AbstractShareholderPattern {
   constructor(protected readonly screener: AbstractScreener) { }
-  public abstract getShareholderPattern(): Promise<LooseObject>;
+  public abstract getShareholderPattern(): LooseObject | Promise<LooseObject>;
 }

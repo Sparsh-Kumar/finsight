@@ -9,12 +9,21 @@ export default class CommonTable {
     'profit-and-loss': 'profit-loss',
     peers: 'peers',
     quarters: 'quarters',
+    'shareholding-quarterly': 'quarterly-shp',
+    'shareholding-yearly': 'yearly-shp',
   };
 
   private static getFilteredInformation(
     information: LooseObject[] = [],
     fieldsToConsider: string[] = [],
+    id = '',
   ): LooseObject[] {
+    const hash: Record<string, number[]> = {};
+    let selectedInformation: LooseObject[] = [];
+    let selectedIndexes: number[] = [];
+    const firstIndexes: number[] = [];
+    const lastIndexes: number[] = [];
+    const isShareholdingInformationRequested: boolean = id && ['shareholding-quarterly', 'shareholding-yearly'].includes(id);
     const filteredInformation = information.filter((info: LooseObject) => {
       const { name = '', values = [] } = info as { name?: string; values?: unknown[] };
       return (
@@ -24,7 +33,29 @@ export default class CommonTable {
         && values.length > 0
       );
     });
-    return filteredInformation;
+    if (isShareholdingInformationRequested) {
+      for (let i = 0; i < filteredInformation?.length; i += 1) {
+        const { name = '' } = filteredInformation[i] as { name?: string, values?: unknown[] };
+        if (!hash[name]) hash[name] = [i];
+        else hash[name].push(i);
+      }
+    }
+    const keys = Object.keys(hash);
+    for (let i = 0; i < keys?.length; i += 1) {
+      const key = keys[i];
+      const values: number[] = hash[key];
+      if (values?.length) {
+        firstIndexes.push((values[0]));
+        lastIndexes.push((values[values.length - 1]));
+      }
+    }
+    if (id && id === 'shareholding-quarterly') {
+      selectedIndexes = firstIndexes;
+    } else if (id && id === 'shareholding-yearly') {
+      selectedIndexes = lastIndexes;
+    }
+    selectedInformation = selectedIndexes?.map((i) => filteredInformation[i]);
+    return isShareholdingInformationRequested ? selectedInformation : filteredInformation;
   }
 
   private static mapYearsToValues(
@@ -68,10 +99,17 @@ export default class CommonTable {
     id = 'balance-sheet',
   ): LooseObject {
     const qsel = stockData.querySelector as ((sel: string) => unknown) | undefined;
-    const table = (qsel?.call(
+    let table = (qsel?.call(
       stockData,
       `#${(this.ids[id] as string)} [data-result-table] > table.data-table`,
     ) ?? null) as LooseObject;
+    if (id.startsWith('shareholding')) {
+      table = (qsel?.call(
+        stockData,
+        `#${this.ids[id] as string} table`,
+      ) ?? null) as LooseObject;
+    }
+
     const qselAll = stockData.querySelectorAll as ((sel: string) => unknown[]) | undefined;
     const tableRows = (qselAll?.call(stockData, 'tr') ?? []) as LooseObject[];
 
@@ -95,7 +133,8 @@ export default class CommonTable {
       return { name, values };
     });
 
-    const filteredInformation = this.getFilteredInformation(information, fieldsToConsider);
+    const filteredInformation = this.getFilteredInformation(information, fieldsToConsider, id);
+
     let updatedInformation: {
       name?: string,
       values: LooseObject[]
@@ -109,7 +148,6 @@ export default class CommonTable {
     if (id === 'profit-and-loss') {
       updatedInformation = this.extractCorrectProfitAndLossInformation(updatedInformation);
     }
-
     return updatedInformation;
   }
 }
