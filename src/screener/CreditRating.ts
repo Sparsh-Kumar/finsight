@@ -1,15 +1,33 @@
+import { HTMLElement } from 'node-html-better-parser';
 import AbstractCreditRating from '../abstracts/AbstractCreditRating';
-import { LooseObject } from '../types';
+import { LooseObject, CreditRatingItem } from '../types';
+import { cleanData } from '../helper';
 
 export default class CreditRating extends AbstractCreditRating {
-  private creditRating: LooseObject = {};
+  private creditRatings: LooseObject[] = [];
 
-  public async getCreditRating(): Promise<LooseObject> {
-    this.creditRating = await new Promise((resolve) => {
-      setTimeout(() => {
-        resolve({});
-      }, 1000);
+  public getCreditRating(): LooseObject {
+    const stockData: HTMLElement = this.screener.getStockData();
+    const links = Array.from(stockData.querySelectorAll('.documents.credit-ratings ul.list-links li a'));
+
+    links.forEach((a: HTMLElement) => {
+      const rating: CreditRatingItem = {
+        title: '',
+        url: '',
+        note: '',
+      };
+      const url: string = a.getAttribute('href') ?? '';
+      const title: string = cleanData((a.text) ?? '');
+      const note = cleanData(
+        (a.querySelector('.ink-600.smaller'))?.text ?? '',
+      );
+      rating.url = url;
+      rating.title = title;
+      rating.note = note;
+      if (title || url || note) {
+        this.creditRatings.push(rating);
+      }
     });
-    return this.creditRating;
+    return this.creditRatings;
   }
 }

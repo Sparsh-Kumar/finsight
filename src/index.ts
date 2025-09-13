@@ -12,11 +12,17 @@ import ScreenerIn from './screener/ScreenerIn';
 // import QuarterlyResult from './screener/QuarterlyResult';
 // import ProfitAndLoss from './screener/ProfitAndLoss';
 // import Sentiment from './screener/Sentiment';
-import { LooseObject } from './types';
+// import CreditRating from './screener/CreditRating';
+// import { LooseObject } from './types';
 
 const main = async () => {
   const screener = new ScreenerIn('INFY');
   await screener.syncStockDataFromSource();
+
+  /*
+  const creditRating = new CreditRating(screener);
+  console.log(creditRating.getCreditRating());
+  */
 
   /*
   const sentiment = new Sentiment(screener);

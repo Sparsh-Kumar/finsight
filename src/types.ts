@@ -7,3 +7,9 @@ export type AnnouncementResponse = {
   url: string;
   note: string;
 };
+
+export type CreditRatingItem = {
+  title: string;
+  url: string;
+  note: string;
+};

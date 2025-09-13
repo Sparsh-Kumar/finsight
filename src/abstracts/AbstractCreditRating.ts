@@ -3,5 +3,5 @@ import AbstractScreener from './AbstractScreener';
 
 export default abstract class AbstractCreditRating {
   constructor(protected readonly screener: AbstractScreener) { }
-  public abstract getCreditRating(): Promise<LooseObject>;
+  public abstract getCreditRating(): LooseObject | Promise<LooseObject>;
 }
