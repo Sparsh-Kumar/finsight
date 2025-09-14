@@ -2,7 +2,8 @@ import { HTMLElement } from 'node-html-better-parser';
 
 export default abstract class AbstractScreener {
   protected stockData: HTMLElement = null;
-  protected stockDataLoaded: boolean = false;
+
+  protected stockDataLoaded = false;
 
   constructor(protected readonly stockTicker: string) { }
 

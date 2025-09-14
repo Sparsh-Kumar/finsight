@@ -15,19 +15,31 @@ import EconomicTimes from './economictimes/EconomicTimes';
 
 export default class ScreenerInformation {
   private sourceType!: ScreenerIn | EconomicTimes;
+
   private shareholderPattern!: ShareholderPattern;
+
   private creditRating!: CreditRating;
+
   private sentiment!: Sentiment;
+
   private quarterlyResult!: QuarterlyResult;
+
   private profitAndLoss!: ProfitAndLoss;
+
   private announcement!: Announcement;
+
   private annualReport!: AnnualReport;
+
   private concall!: Concall;
+
   private balanceSheet!: BalanceSheet;
+
   private cashflow!: Cashflow;
+
   private ratio!: Ratio;
 
   private readonly ticker: string;
+
   private readonly source: SourceType;
 
   constructor(ticker: string, source: SourceType = SourceType.SCREENER) {
@@ -119,4 +131,3 @@ export default class ScreenerInformation {
     return this.ratio.getRatio();
   }
 }
-

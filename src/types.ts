@@ -17,4 +17,4 @@ export type CreditRatingItem = {
 export enum SourceType {
   SCREENER = 'SCREENER',
   ECONOMIC_TIMES = 'ECONOMIC_TIMES',
-};
+}
