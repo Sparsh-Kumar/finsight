@@ -10,5 +10,10 @@ export default class ScreenerIn extends AbstractScreener {
     const apiEndpoint: string = this._baseUrl.replace('{{}}', slug);
     const { data: consolidated } = await axios.get<string>(apiEndpoint);
     this.stockData = <HTMLElement>(parse(consolidated));
+    this.stockDataLoaded = true;
+  }
+
+  public isStockDataLoaded(): boolean {
+    return this.stockDataLoaded;
   }
 }

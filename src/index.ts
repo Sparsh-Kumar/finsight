@@ -1,105 +1,122 @@
 import ScreenerIn from './screener/ScreenerIn';
-// import Announcement from './screener/Announcement';
-// import AnnualReport from './screener/AnnualReport';
-// import BalanceSheet from './screener/BalanceSheet';
-// import Cashflow from './screener/Cashflow';
-// import Concall from './screener/Concall';
-// import Ratio from './screener/Ratio';
-// import ShareholderPattern from './screener/ShareholderPattern';
+import Announcement from './screener/Announcement';
+import AnnualReport from './screener/AnnualReport';
+import BalanceSheet from './screener/BalanceSheet';
+import Cashflow from './screener/Cashflow';
+import Concall from './screener/Concall';
+import Ratio from './screener/Ratio';
+import ShareholderPattern from './screener/ShareholderPattern';
+import QuarterlyResult from './screener/QuarterlyResult';
+import ProfitAndLoss from './screener/ProfitAndLoss';
+import Sentiment from './screener/Sentiment';
+import CreditRating from './screener/CreditRating';
+import { LooseObject, SourceType } from './types';
+import EconomicTimes from './economictimes/EconomicTimes';
 
-// import PeerComparison from './screener/PeerComparison';
+export default class ScreenerInformation {
+  private sourceType!: ScreenerIn | EconomicTimes;
+  private shareholderPattern!: ShareholderPattern;
+  private creditRating!: CreditRating;
+  private sentiment!: Sentiment;
+  private quarterlyResult!: QuarterlyResult;
+  private profitAndLoss!: ProfitAndLoss;
+  private announcement!: Announcement;
+  private annualReport!: AnnualReport;
+  private concall!: Concall;
+  private balanceSheet!: BalanceSheet;
+  private cashflow!: Cashflow;
+  private ratio!: Ratio;
 
-// import QuarterlyResult from './screener/QuarterlyResult';
-// import ProfitAndLoss from './screener/ProfitAndLoss';
-// import Sentiment from './screener/Sentiment';
-// import CreditRating from './screener/CreditRating';
-// import ShareholderPattern from './screener/ShareholderPattern';
-// import { LooseObject } from './types';
+  private readonly ticker: string;
+  private readonly source: SourceType;
 
-const main = async () => {
-  const screener = new ScreenerIn('INFY');
-  await screener.syncStockDataFromSource();
-
-  /*
-  const shareholder = new ShareholderPattern(screener);
-  console.log(shareholder.getShareholderPattern());
-  */
-
-  /*
-  const creditRating = new CreditRating(screener);
-  console.log(creditRating.getCreditRating());
-  */
-
-  /*
-  const sentiment = new Sentiment(screener);
-  console.log(sentiment.getSentiment());
-  */
-
-  /*
-  const quarterlyResult = new QuarterlyResult(screener);
-  console.log(quarterlyResult.getQuarterlyResult());
-  */
-
-  /*
-  const profitAndLoss = new ProfitAndLoss(screener);
-  console.log(profitAndLoss.getProfitAndLoss());
-  */
-
-  /*
-  const peerComparison = new PeerComparison(screener);
-  console.log(peerComparison.getPeerComparison());
-  */
-
-  /*
-  const announcement = new Announcement(screener);
-  console.log(announcement.getAnnouncements())
-  */
-
-  /*
-  const annualReport = new AnnualReport(screener);
-  console.log(annualReport.getAnnualReport())
-  */
-
-  /*
-  const concall = new Concall(screener);
-  console.log(concall.getConcall());
-  */
-
-  /*
-  const balanceSheet = new BalanceSheet(screener);
-  const balanceSheetInformation: LooseObject = balanceSheet.getBalanceSheet();
-  for (const information of balanceSheetInformation.information) {
-    console.log(information);
+  constructor(ticker: string, source: SourceType = SourceType.SCREENER) {
+    if (!ticker) throw new Error('Ticker cannot be empty.');
+    this.ticker = ticker;
+    this.source = source;
   }
-  */
 
-  /*
-  const cashflow = new Cashflow(screener);
-  const cashflowInformation: LooseObject = cashflow.getCashflow();
-  for (const information of cashflowInformation.information) {
-    console.log(information);
+  private async ensureDataLoaded(): Promise<void> {
+    if (!this.sourceType) {
+      if (this.source === SourceType.SCREENER) {
+        this.sourceType = new ScreenerIn(this.ticker);
+      } else {
+        this.sourceType = new EconomicTimes(this.ticker);
+      }
+
+      if (!this.sourceType.isStockDataLoaded()) {
+        await this.sourceType.syncStockDataFromSource();
+      }
+
+      this.shareholderPattern = new ShareholderPattern(this.sourceType);
+      this.creditRating = new CreditRating(this.sourceType);
+      this.sentiment = new Sentiment(this.sourceType);
+      this.quarterlyResult = new QuarterlyResult(this.sourceType);
+      this.profitAndLoss = new ProfitAndLoss(this.sourceType);
+      this.announcement = new Announcement(this.sourceType);
+      this.annualReport = new AnnualReport(this.sourceType);
+      this.concall = new Concall(this.sourceType);
+      this.balanceSheet = new BalanceSheet(this.sourceType);
+      this.cashflow = new Cashflow(this.sourceType);
+      this.ratio = new Ratio(this.sourceType);
+    } else if (!this.sourceType.isStockDataLoaded()) {
+      await this.sourceType.syncStockDataFromSource();
+    }
   }
-  */
 
-  /*
-  const ratio = new Ratio(screener);
-  const ratioInformation: LooseObject = ratio.getRatio();
-  for (const information of ratioInformation.information) {
-    console.log(information);
+  public async getShareholdingPattern(): Promise<LooseObject> {
+    await this.ensureDataLoaded();
+    return this.shareholderPattern.getShareholderPattern();
   }
-  */
 
-  /*
-  const shareholderPattern = new ShareholderPattern(screener);
-  const shareholderInformation: LooseObject = shareholderPattern.getShareholderPattern();
-  for (const information of shareholderInformation.information) {
-    console.log(information);
+  public async getCreditRatings(): Promise<LooseObject> {
+    await this.ensureDataLoaded();
+    return this.creditRating.getCreditRating();
   }
-  */
-};
 
-main().then(() => {
+  public async getSentiments(): Promise<LooseObject> {
+    await this.ensureDataLoaded();
+    return this.sentiment.getSentiment();
+  }
 
-}).catch(() => {
+  public async getQuarterlyResults(): Promise<LooseObject> {
+    await this.ensureDataLoaded();
+    return this.quarterlyResult.getQuarterlyResult();
+  }
 
-});
+  public async getProfitAndLoss(): Promise<LooseObject> {
+    await this.ensureDataLoaded();
+    return this.profitAndLoss.getProfitAndLoss();
+  }
+
+  public async getAnnouncements(): Promise<LooseObject> {
+    await this.ensureDataLoaded();
+    return this.announcement.getAnnouncements();
+  }
+
+  public async getAnnualReport(): Promise<LooseObject> {
+    await this.ensureDataLoaded();
+    return this.annualReport.getAnnualReport();
+  }
+
+  public async getConcall(): Promise<LooseObject> {
+    await this.ensureDataLoaded();
+    return this.concall.getConcall();
+  }
+
+  public async getBalanceSheet(): Promise<LooseObject> {
+    await this.ensureDataLoaded();
+    return this.balanceSheet.getBalanceSheet();
+  }
+
+  public async getCashflow(): Promise<LooseObject> {
+    await this.ensureDataLoaded();
+    return this.cashflow.getCashflow();
+  }
+
+  public async getRatio(): Promise<LooseObject> {
+    await this.ensureDataLoaded();
+    return this.ratio.getRatio();
+  }
+}
+

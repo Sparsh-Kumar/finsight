@@ -13,3 +13,8 @@ export type CreditRatingItem = {
   url: string;
   note: string;
 };
+
+export enum SourceType {
+  SCREENER = 'SCREENER',
+  ECONOMIC_TIMES = 'ECONOMIC_TIMES',
+};

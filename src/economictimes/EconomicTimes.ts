@@ -8,4 +8,8 @@ export default class EconomicTimes extends AbstractScreener {
       }, 1000);
     });
   }
+
+  public isStockDataLoaded(): boolean {
+    return this.stockDataLoaded;
+  }
 }
