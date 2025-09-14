@@ -1,7 +1,7 @@
 {
   "name": "screener",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
     "test": "mocha --exit -r ts-node/register --project tsconfig.json test/**/*.spec.ts",
     "pre-commit": "npm run lint:fix && npm run lint",
