@@ -1,4 +1,4 @@
-# 📊 Screener Information
+# 📊 Finsight
 
 A **TypeScript/Node.js library** to fetch comprehensive stock-related information such as **financials, reports, shareholder patterns, credit ratings, sentiments, and more** from multiple sources including **Screener.in** and **Economic Times**.
 
@@ -18,7 +18,7 @@ npm install /path/to/this/screener-library/on-your-system
 ### JavaScript (CommonJS)
 
 ```js
-const ScreenerInformation = require("screener").default;
+const ScreenerInformation = require("finsight").default;
 
 const main = async () => {
   const ticker = "INFY";
@@ -37,7 +37,7 @@ main();
 ### TypeScript (ESM)
 
 ```ts
-import ScreenerInformation from "screener";
+import ScreenerInformation from "finsight";
 
 async function main() {
   const ticker = "INFY";
