@@ -95,7 +95,7 @@ new ScreenerInformation(ticker: string, source?: SourceType)
 Clone and build locally:
 
 ```bash
-git clone https://github.com/your-username/screener-information.git
+git clone https://github.com/Sparsh-Kumar/finsight.git
 cd screener-information
 npm install
 npm run build
